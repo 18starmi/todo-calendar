@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODOアプリ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="todo-card" aria-labelledby="app-title">
+      <header class="app-header">
+        <p class="eyebrow">Local Task Manager</p>
+        <h1 id="app-title">TODOアプリ</h1>
+        <p class="subtitle">登録日と完了日を自動記録して、あとからカレンダーで振り返れます。</p>
+      </header>
+
+      <form class="todo-form" id="todo-form">
+        <label class="sr-only" for="todo-input">新しいTODO</label>
+        <input
+          id="todo-input"
+          name="todo"
+          type="text"
+          maxlength="120"
+          placeholder="やることを入力"
+          autocomplete="off"
+          required
+        >
+        <button type="submit">追加</button>
+      </form>
+
+      <div class="toolbar" aria-label="TODOフィルター">
+        <div class="filters" id="filters">
+          <button type="button" data-filter="all" class="is-active">すべて</button>
+          <button type="button" data-filter="active">未完了</button>
+          <button type="button" data-filter="completed">完了済み</button>
+        </div>
+        <p class="count" id="todo-count">未完了 0 件 / 全体 0 件</p>
+      </div>
+
+      <p class="status-message" id="empty-state">TODOはまだありません。</p>
+      <ul class="todo-list" id="todo-list" aria-live="polite"></ul>
+
+      <section class="calendar-panel" aria-labelledby="calendar-title">
+        <div class="calendar-header">
+          <div>
+            <p class="calendar-eyebrow">Review Calendar</p>
+            <h2 id="calendar-title">登録日と完了日の振り返り</h2>
+          </div>
+          <div class="calendar-controls">
+            <button type="button" id="calendar-prev" aria-label="前の月を見る">‹</button>
+            <p id="calendar-month-label" aria-live="polite"></p>
+            <button type="button" id="calendar-next" aria-label="次の月を見る">›</button>
+          </div>
+        </div>
+
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span>日</span>
+          <span>月</span>
+          <span>火</span>
+          <span>水</span>
+          <span>木</span>
+          <span>金</span>
+          <span>土</span>
+        </div>
+
+        <div class="calendar-grid" id="calendar-grid"></div>
+        <p class="calendar-empty" id="calendar-empty">この月には登録日・完了日の記録がありません。</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
